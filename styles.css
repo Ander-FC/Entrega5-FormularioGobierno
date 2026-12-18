@@ -1,0 +1,327 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 950px;
+  margin: 8px auto;
+  padding: 0 16px;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10px;
+}
+
+.nota {
+  margin: 0 0 6px;
+}
+
+fieldset {
+  margin: 0 0 10px;
+  padding: 8px 6px;
+  background-color: #ffffff;
+  border: 1px solid #c8c8c8;
+  border-top: 2px solid #075b8d;
+}
+
+legend {
+  padding: 0 4px;
+  color: #000000;
+  font-weight: 800;
+}
+
+.obligatorio {
+  color: #c00000;
+}
+
+label {
+  display: inline-block;
+  width: 255px;
+  flex: 0 0 255px;
+  margin: 2px 8px 2px 0;
+  font-weight: 800;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  min-height: 23px;
+  margin: 1px 0;
+}
+
+.campo label {
+  width: 255px;
+  flex: 0 0 255px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+label.inline {
+  display: inline;
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-weight: 800;
+  text-align: left;
+  white-space: normal;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+  height: 20px;
+  margin: 2px 0;
+  padding: 1px 3px;
+  background-color: #ffffff;
+  border: 1px solid #aaaaaa;
+  border-radius: 0;
+  color: #000000;
+  font: inherit;
+  vertical-align: middle;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+  border-color: #0067c7;
+  outline: 2px solid #0067c7;
+  outline-offset: 0;
+}
+
+#nombre,
+#primerApellido,
+#segundoApellido {
+  width: 160px;
+}
+
+#fechaNacimiento {
+  width: 80px;
+}
+
+#tipoDocumento {
+  width: 57px;
+  padding: 1px;
+}
+
+#documento,
+#telefono {
+  width: 140px;
+}
+
+#contrasena,
+#repetirContrasena,
+#correo,
+#repetirCorreo {
+  width: 270px;
+}
+
+#numeroSoporte {
+  width: 72px;
+}
+
+.aviso {
+  position: relative;
+  margin: 7px 6px 9px 263px;
+  padding: 6px 11px 6px 24px;
+  background-color: #e6f4fb;
+  border: 1px solid #bfd9e7;
+  color: #000000;
+  font-weight: 500;
+  line-height: 1.4;
+  text-shadow: 0 0 0.25px #000000;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.icono-info {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: #0057d9;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: bold;
+  line-height: 10px;
+  text-align: center;
+}
+
+a {
+  color: #004dcc;
+}
+
+.declaracion {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 3px 0 7px;
+}
+
+.declaracion input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 3px 0 0;
+}
+
+.declaracion label[for="declaracion"] {
+  color: #000000;
+  font-weight: 400;
+  text-shadow: 0 0 0.25px #000000;
+}
+
+.declaracion label[for="consentimiento"] {
+  color: #000000;
+  font-weight: 800;
+}
+
+.informacion h2,
+.informacion > p {
+  margin-right: 8%;
+  margin-left: 22%;
+}
+
+.informacion > p,
+.informacion li {
+  color: #000000;
+  font-weight: 500;
+  text-shadow: 0 0 0.25px #000000;
+}
+
+.informacion h2 {
+  margin-top: 10px;
+  margin-bottom: 2px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.informacion h2:first-child {
+  margin-top: 10px;
+}
+
+.informacion > p {
+  margin-top: 1px;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.informacion ul {
+  margin: 7px 0;
+  list-style: none;
+  padding-left: 16px;
+}
+
+.informacion li {
+  position: relative;
+  margin: 3px 0;
+}
+
+.informacion li::before {
+  position: absolute;
+  top: 3px;
+  left: -11px;
+  width: 0;
+  height: 0;
+  border-top: 3px solid transparent;
+  border-bottom: 3px solid transparent;
+  border-left: 3px solid #2b7087;
+  content: "";
+}
+
+.informacion li strong {
+  color: #2b7087;
+  font-weight: 800;
+}
+
+#errores {
+  display: none;
+  margin: 0 0 12px;
+  padding: 7px 10px;
+  background-color: #f5dddd;
+  border: 1px solid #c98e8e;
+  color: #7a2525;
+}
+
+#errores h2 {
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+
+#errores ul {
+  margin: 0;
+}
+
+#mensajeResultado:empty {
+  display: none;
+}
+
+#mensajeResultado {
+  margin: 0 0 8px;
+  padding: 7px 10px;
+  background-color: #e6f4fb;
+  border: 1px solid #bfd9e7;
+  color: #005e91;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin: 5px 2px;
+}
+
+button {
+  min-width: 52px;
+  padding: 5px 8px;
+  background-color: #00689d;
+  border: 1px solid #004d77;
+  border-radius: 0;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #00527d;
+}
+
+@media (max-width: 650px) {
+  body {
+    margin: 6px;
+    padding: 0 6px;
+  }
+
+  label:not(.inline) {
+    display: block;
+    width: auto;
+    flex: none;
+    margin: 6px 0 2px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  select {
+    max-width: 100%;
+  }
+
+  .campo {
+    display: block;
+    margin: 4px 0;
+  }
+
+  .aviso {
+    margin: 7px 0 9px;
+  }
+
+  .informacion h2,
+  .informacion > p {
+    margin-left: 0;
+  }
+}
