@@ -16,6 +16,7 @@ function actualizarTipoSoporte() {
 
 tipoDocumento.addEventListener("change", actualizarTipoSoporte);
 
+// Comprueba que el campo Nombre no se haya dejado vacío.
 function validarNombre() {
     const nombre = document.getElementById("nombre").value.trim();
 
@@ -26,6 +27,7 @@ function validarNombre() {
     return "";
 }
 
+// El primer apellido es obligatorio; el segundo apellido no lo es.
 function validarPrimerApellido() {
     const apellido = document.getElementById("primerApellido").value.trim();
 
@@ -36,6 +38,8 @@ function validarPrimerApellido() {
     return "";
 }
 
+// Comprueba el formato de la fecha, que exista en el calendario
+// y que el usuario tenga al menos 18 años.
 function validarFechaNacimiento() {
     const fecha = document.getElementById("fechaNacimiento").value.trim();
     const formatoFecha = /^\d{2}\/\d{2}\/\d{4}$/;
@@ -79,6 +83,7 @@ function validarFechaNacimiento() {
     return "";
 }
 
+// Comprueba el formato del DNI o NIE y que su letra de control sea correcta.
 function validarDocumento() {
     const documento = document.getElementById("documento").value.trim().toUpperCase();
     const letrasValidas = "TRWAGMYFPDXBNJZSQVHLCKE";
@@ -129,6 +134,7 @@ function validarDocumento() {
     return "";
 }
 
+// El número de soporte es necesario para verificar la identidad del usuario.
 function validarNumeroSoporte() {
     const numero = document.getElementById("numeroSoporte").value.trim();
 
@@ -139,6 +145,7 @@ function validarNumeroSoporte() {
     return "";
 }
 
+// La contraseña debe superar los 12 caracteres e incluir un número y un símbolo.
 function validarContrasena() {
     const contrasena = document.getElementById("contrasena").value;
 
@@ -161,6 +168,7 @@ function validarContrasena() {
     return "";
 }
 
+// Comprueba que la contraseña se haya repetido y coincida con la primera.
 function validarRepetirContrasena() {
     const contrasena = document.getElementById("contrasena").value;
     const repetirContrasena = document.getElementById("repetirContrasena").value;
@@ -176,6 +184,7 @@ function validarRepetirContrasena() {
     return "";
 }
 
+// Comprueba que el correo esté escrito y tenga un formato básico válido.
 function validarCorreo() {
     const correo = document.getElementById("correo").value.trim();
     const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -191,6 +200,7 @@ function validarCorreo() {
     return "";
 }
 
+// Comprueba que el correo se haya repetido y que ambos valores coincidan.
 function validarRepetirCorreo() {
     const correo = document.getElementById("correo").value.trim();
     const repetirCorreo = document.getElementById("repetirCorreo").value.trim();
@@ -206,6 +216,7 @@ function validarRepetirCorreo() {
     return "";
 }
 
+// Comprueba que el teléfono tenga el formato esperado para un móvil.
 function validarTelefono() {
     const telefono = document.getElementById("telefono").value.trim();
     const formatoTelefono = /^[6789+]\d{8,}$/;
@@ -221,6 +232,7 @@ function validarTelefono() {
     return "";
 }
 
+// La primera casilla confirma que los datos proporcionados son ciertos.
 function validarDeclaracion() {
     const declaracion = document.getElementById("declaracion").checked;
 
@@ -231,6 +243,7 @@ function validarDeclaracion() {
     return "";
 }
 
+// La segunda casilla registra el consentimiento para tratar los datos.
 function validarConsentimiento() {
     const consentimiento = document.getElementById("consentimiento").checked;
 
@@ -241,10 +254,13 @@ function validarConsentimiento() {
     return "";
 }
 
+// Al enviar, se validan todos los campos sin recargar la página.
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
     mensajeResultado.textContent = "";
 
+    // Cada función devuelve un mensaje si encuentra un problema.
+    // Los mensajes se reúnen para mostrarlos juntos al usuario.
     const errores = [];
 
     const errorNombre = validarNombre();
@@ -310,6 +326,7 @@ formulario.addEventListener("submit", function (evento) {
     if (errores.length > 0) {
         let listaErrores = "<h2>Errores encontrados:</h2><ul>";
 
+        // Se crea una lista HTML con todos los errores encontrados.
         for (let i = 0; i < errores.length; i++) {
             listaErrores = listaErrores + "<li>" + errores[i] + "</li>";
         }
@@ -320,11 +337,13 @@ formulario.addEventListener("submit", function (evento) {
         return;
     }
 
+    // Si no hay errores, se solicita confirmar antes de completar el envío.
     cajaErrores.style.display = "none";
 
     const confirmar = window.confirm("¿Está seguro de que desea enviar el formulario?");
 
     if (confirmar) {
+        // Muestra el resultado, limpia los campos y vuelve a mostrar IDESP.
         mensajeResultado.textContent = "Formulario enviado correctamente.";
         formulario.reset();
         actualizarTipoSoporte();
